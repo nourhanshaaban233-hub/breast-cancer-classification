@@ -1,4 +1,4 @@
-# 🎗️ Breast Cancer Diagnosis · Comparing 6 Classifiers
+﻿# 🎗️ Breast Cancer Diagnosis · Comparing 6 Classifiers
 
 Predict whether a breast tumour is **malignant or benign** from 30 cell-nucleus measurements, and compare six machine-learning models after outlier treatment and LDA dimensionality reduction.
 
@@ -61,8 +61,8 @@ After projecting the 30 features onto a **single LDA component**, even simple li
 ## How to run
 
 ```bash
-git clone https://github.com/nourhanshaaban233-hub/breast-cancer-classification.git
-cd breast-cancer-classification
+git clone https://github.com/nourhanshaaban233-hub/breast-cancer-diagnosis-ml.git
+cd breast-cancer-diagnosis-ml
 pip install -r requirements.txt
 jupyter lab notebooks/breast_cancer_classification.ipynb
 ```
