@@ -8,8 +8,10 @@ Predict whether a breast tumour is **malignant or benign** from 30 cell-nucleus 
 ![Accuracy](https://img.shields.io/badge/Best%20accuracy-97.4%25-success)
 
 <p align="center">
-  <img src="assets/breast_cancer_classification_c051.png" width="55%" alt="Accuracy of the six classifiers">
+  <img src="assets/model-accuracy-comparison.png" width="70%" alt="Test accuracy of the six classifiers">
 </p>
+
+> **In one line:** four of six models reach **97.4 % test accuracy** once the 30 measurements are compressed into a single LDA component. That's 3 errors in 114 test tumours.
 
 ---
 
@@ -44,19 +46,29 @@ flowchart LR
 
 After projecting the 30 features onto a **single LDA component**, even simple linear models reach the same accuracy as gradient boosting. The classes become almost linearly separable.
 
-## Exploration
+## What the data says
 
 <p align="center">
-  <img src="assets/breast_cancer_classification_c021.png" width="45%" alt="Count of benign and malignant tumours">
-  <img src="assets/breast_cancer_classification_c022.png" width="35%" alt="Feature importance from an extra-trees classifier">
+  <img src="assets/class-balance.png" width="42%" alt="357 benign and 212 malignant tumours">
+  <img src="assets/feature-importance-top10.png" width="52%" alt="Top 10 features by Extra Trees importance">
 </p>
-<p align="center"><sub>Class balance · feature importance from an extra-trees classifier</sub></p>
+<p align="center"><sub>Classes are moderately imbalanced (63 / 37) · size and concavity features carry most of the signal</sub></p>
 
 <p align="center">
-  <img src="assets/breast_cancer_classification_c011.png" width="45%" alt="Box plots before outlier treatment">
-  <img src="assets/breast_cancer_classification_c017.png" width="45%" alt="Box plots after outlier treatment">
+  <img src="assets/key-features-by-diagnosis.png" width="95%" alt="Box plots of the four strongest features by diagnosis">
 </p>
-<p align="center"><sub>Before and after outlier treatment</sub></p>
+<p align="center"><sub>Malignant tumours are larger, with more concave points. The boxes barely overlap, which is why a single linear projection works so well.</sub></p>
+
+## Why LDA first?
+
+```mermaid
+flowchart LR
+    X[30 correlated features<br/>radius · perimeter · area ·<br/>concavity · texture …] --> L[Linear Discriminant Analysis<br/>maximise between-class /<br/>within-class variance]
+    L --> Z[1 discriminant axis]
+    Z --> M[Any classifier<br/>separates two clusters<br/>with a threshold]
+```
+
+Many of the 30 features are near-duplicates (radius, perimeter and area are almost perfectly correlated). LDA turns them into **one axis that best separates the two classes**. It removes the redundancy and makes the models simpler and easier to explain.
 
 ## How to run
 
