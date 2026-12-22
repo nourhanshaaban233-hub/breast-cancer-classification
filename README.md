@@ -1,21 +1,38 @@
-﻿# 🎗️ Breast Cancer Diagnosis · Comparing 6 Classifiers
+# 🎗️ Breast Cancer Diagnosis: Comparing 6 Models
 
-Predict whether a breast tumour is **malignant or benign** from 30 cell-nucleus measurements, and compare six machine-learning models after outlier treatment and LDA dimensionality reduction.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/overview-dark.svg">
+  <img src="assets/overview-light.svg" width="100%" alt="Six models compared on 30 cell measurements. 114 circles, one per test tumour. 111 are right and 3 are wrong. 97.4% of 114 test tumours correct. 96.7% average over 200 repeat tests.">
+</picture>
 
-![Python](https://img.shields.io/badge/Python-3.10-3776AB?logo=python&logoColor=white)
-![scikit-learn](https://img.shields.io/badge/scikit--learn-ML-F7931E?logo=scikitlearn&logoColor=white)
-![XGBoost](https://img.shields.io/badge/XGBoost%20%7C%20LightGBM-Boosting-0A7D70)
-![Accuracy](https://img.shields.io/badge/Best%20accuracy-97.4%25-success)
+From 30 measurements of the cells in a tumour, a model predicts whether it is cancer (malignant) or not (benign).
 
-<p align="center">
-  <img src="assets/model-accuracy-comparison.png" width="70%" alt="Test accuracy of the six classifiers">
-</p>
+- **Problem:** Many of the 30 measurements say almost the same thing, which makes models harder to explain.
+- **Approach:** Limited extreme values, combined the 30 measurements into one score, then compared six models on it.
+- **Result:** Four of the six models get 111 of 114 test tumours right (97.4%). Repeating the test 200 times with other splits gives 96.7% on average, so the result is not luck.
 
-> **In one line:** four of six models reach **97.4 % test accuracy** once the 30 measurements are compressed into a single LDA component. That's 3 errors in 114 test tumours.
+**[Open the notebook](notebooks/breast_cancer_classification.ipynb)** · **[See the repeat test](repeat_test.py)** · [Run it yourself](#how-to-run)
+
+*Python, scikit-learn, XGBoost, LightGBM · Public Wisconsin Diagnostic dataset, 569 tumours*
 
 ---
 
-## Pipeline
+## Results in detail
+
+| Model | Test accuracy |
+|---|---|
+| SVM | **97.4%** |
+| LightGBM | **97.4%** |
+| Logistic Regression | **97.4%** |
+| SGD Classifier | **97.4%** |
+| Naive Bayes | 96.5% |
+| XGBoost | 95.6% |
+
+The three mistakes matter as much as the accuracy. In the repeated run with logistic regression, two of them are cancers the model missed, so this is a study project and not a medical tool.
+
+After projecting the 30 features onto a **single LDA component**, even simple linear models reach the same accuracy as gradient boosting. The classes become almost linearly separable.
+
+## How it works
 
 ```mermaid
 %%{init: {'theme':'base','flowchart':{'curve':'basis','htmlLabels':true},'themeVariables':{'fontFamily':'Segoe UI, Inter, Helvetica, Arial, sans-serif','fontSize':'14px','primaryColor':'#D7F2EE','primaryBorderColor':'#0A7D70','primaryTextColor':'#053B35','secondaryColor':'#E4E1FA','secondaryBorderColor':'#5A48C2','secondaryTextColor':'#2A1F72','tertiaryColor':'#FDF1D2','tertiaryBorderColor':'#C98A0B','tertiaryTextColor':'#5C3E00','lineColor':'#7A8BA0','clusterBkg':'#F4F7FB','clusterBorder':'#B8C4D6','edgeLabelBackground':'#FFFFFF','actorBkg':'#D7F2EE','actorBorder':'#0A7D70','actorTextColor':'#053B35','signalColor':'#5A6B80','noteBkgColor':'#FDF1D2','noteBorderColor':'#C98A0B','labelBoxBkgColor':'#E4E1FA','cScale0':'#0A7D70','cScale1':'#5A48C2','cScale2':'#E07A5F','cScale3':'#2C62A0','cScale4':'#C98A0B','cScale5':'#C2477D','cScale6':'#4C8A2B','cScale7':'#0E9AA7','cScaleLabel0':'#ffffff','cScaleLabel1':'#ffffff','cScaleLabel2':'#ffffff','cScaleLabel3':'#ffffff','cScaleLabel4':'#ffffff','cScaleLabel5':'#ffffff','cScaleLabel6':'#ffffff','cScaleLabel7':'#ffffff'}}}%%
@@ -48,19 +65,6 @@ flowchart LR
     class G1 c6
 ```
 
-## Results
-
-| Model | Test accuracy |
-|---|---|
-| SVM | **97.4%** |
-| LightGBM | **97.4%** |
-| Logistic Regression | **97.4%** |
-| SGD Classifier | **97.4%** |
-| Naive Bayes | 96.5% |
-| XGBoost | 95.6% |
-
-After projecting the 30 features onto a **single LDA component**, even simple linear models reach the same accuracy as gradient boosting. The classes become almost linearly separable.
-
 ## What the data says
 
 <p align="center">
@@ -74,7 +78,7 @@ After projecting the 30 features onto a **single LDA component**, even simple li
 </p>
 <p align="center"><sub>Malignant tumours are larger, with more concave points. The boxes barely overlap, which is why a single linear projection works so well.</sub></p>
 
-## Why LDA first?
+## Why one score instead of 30 measurements?
 
 ```mermaid
 %%{init: {'theme':'base','flowchart':{'curve':'basis','htmlLabels':true},'themeVariables':{'fontFamily':'Segoe UI, Inter, Helvetica, Arial, sans-serif','fontSize':'14px','primaryColor':'#D7F2EE','primaryBorderColor':'#0A7D70','primaryTextColor':'#053B35','secondaryColor':'#E4E1FA','secondaryBorderColor':'#5A48C2','secondaryTextColor':'#2A1F72','tertiaryColor':'#FDF1D2','tertiaryBorderColor':'#C98A0B','tertiaryTextColor':'#5C3E00','lineColor':'#7A8BA0','clusterBkg':'#F4F7FB','clusterBorder':'#B8C4D6','edgeLabelBackground':'#FFFFFF','actorBkg':'#D7F2EE','actorBorder':'#0A7D70','actorTextColor':'#053B35','signalColor':'#5A6B80','noteBkgColor':'#FDF1D2','noteBorderColor':'#C98A0B','labelBoxBkgColor':'#E4E1FA','cScale0':'#0A7D70','cScale1':'#5A48C2','cScale2':'#E07A5F','cScale3':'#2C62A0','cScale4':'#C98A0B','cScale5':'#C2477D','cScale6':'#4C8A2B','cScale7':'#0E9AA7','cScaleLabel0':'#ffffff','cScaleLabel1':'#ffffff','cScaleLabel2':'#ffffff','cScaleLabel3':'#ffffff','cScaleLabel4':'#ffffff','cScaleLabel5':'#ffffff','cScaleLabel6':'#ffffff','cScaleLabel7':'#ffffff'}}}%%
@@ -107,4 +111,4 @@ Data: the [Breast Cancer Wisconsin (Diagnostic)](https://archive.ics.uci.edu/dat
 
 ---
 
-**Nourhan Aly El-Deweek** · [LinkedIn](https://www.linkedin.com/in/nourhan-aly-el-deweek-09853a221)
+**Nourhan Aly El-Deweek** · [LinkedIn](https://www.linkedin.com/in/nourhan-aly-el-deweek-09853a221) · [More projects](https://github.com/nourhanshaaban233-hub)
