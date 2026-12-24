@@ -1,9 +1,11 @@
 # 🎗️ Breast Cancer Diagnosis: Comparing 6 Models
 
+<p align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/overview-dark.svg">
-  <img src="assets/overview-light.svg" width="100%" alt="Six models compared on 30 cell measurements. 114 circles, one per test tumour. 111 are right and 3 are wrong. 97.4% of 114 test tumours correct. 96.7% average over 200 repeat tests.">
+  <img src="assets/overview-light.svg" width="480" alt="Six models compared on 30 cell measurements. 114 circles, one per test tumour. 111 are right and 3 are wrong. 97.4% of 114 test tumours correct. 96.7% average over 200 repeat tests.">
 </picture>
+</p>
 
 From 30 measurements of the cells in a tumour, a model predicts whether it is cancer (malignant) or not (benign).
 
